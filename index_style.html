@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дом на чистом CSS</title>
+    <style>
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(to bottom, #87CEEB 50%, #4CAF50 50%);
+            font-family: sans-serif;
+        }
+
+        .house-container {
+            position: relative;
+            width: 300px;
+            height: 250px;
+        }
+
+        .house-base {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 150px;
+            background-color: #f4a460;
+            border: 2px solid #8b4513;
+            box-sizing: border-box;
+        }
+
+        .roof {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-bottom: 100px solid #8b0000;
+            left: -10px;
+            z-index: 1;
+        }
+
+        .window {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: #487075;
+            border: 4px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .chimney {
+            position: absolute;
+            top: 0px;
+            bottom: 40px;
+            right: 60px;
+            width: 40px;
+            height: 90px;
+            background-color: #555; 
+            border: 2px solid #333;
+            z-index: 0; 
+        }
+        
+        .smoke {
+            position: absolute;
+            top: 20px;
+            right: 65px;
+            width: 15px;
+            height: 15px;
+            background-color: #ccc;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: rise 2s infinite ease-out;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-40px) scale(2); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="house-container">
+        <div class="roof"></div>
+        <div class="chimney"></div>
+        <div class="smoke"></div>
+        <div class="house-base"></div>
+        <div class="window"></div>
+        </div>
+    </div>
+
+</body>
+</html>
